@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>EverIoT Visiting Card</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #edf1f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 40px;
+    }
+
+    /* CARD */
+
+    .card {
+      width: 520px;
+      height: 300px;
+      background-color: #06193d;
+
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(41, 98, 255, 0.15) 2px, transparent 2px),
+        linear-gradient(rgba(41, 98, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(41, 98, 255, 0.08) 1px, transparent 1px);
+
+      background-size:
+        80px 80px,
+        40px 40px,
+        40px 40px;
+
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      color: white;
+    }
+
+    /* BACKGROUND CIRCLES */
+
+    .circle {
+      position: absolute;
+      border: 1px solid rgba(55, 115, 255, 0.18);
+      border-radius: 50%;
+    }
+
+    .circle1 {
+      width: 260px;
+      height: 260px;
+      top: -120px;
+      left: -100px;
+    }
+
+    .circle2 {
+      width: 320px;
+      height: 320px;
+      bottom: -180px;
+      right: -140px;
+    }
+
+    /* FRONT CARD */
+
+    .front {
+      display: flex;
+    }
+
+    /* LEFT PANEL */
+
+    .left {
+      width: 40%;
+      background: #1d43d8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo img {
+      width: 70px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .company-small {
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .tagline {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #c8d5ff;
+      letter-spacing: 1.5px;
+    }
+
+    /* RIGHT PANEL */
+
+    .right {
+      width: 91%;
+      padding: 60px 35px;
+    }
+
+    .name {
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .position {
+      font-size: 12px;
+      color: #4d89ff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .line {
+      width: 80px;
+      height: 2px;
+      background: #2c62ff;
+      margin-bottom: 25px;
+    }
+
+    .info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #d9e3ff;
+    }
+
+    .icon {
+      color: #4c88ff;
+      font-size: 15px;
+    }
+
+    /* BACK SIDE */
+
+    .back {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .back-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-logo img {
+      width: 200px;
+    }
+
+    .company-name {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 25px;
+    }
+
+    .pvt {
+      color: #4c88ff;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .services {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .services span {
+      border: 1px solid rgba(79, 129, 255, 0.5);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 11px;
+      color: #c5d5ff;
+      letter-spacing: 1px;
+    }
+
+    .website {
+      color: #36528d;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px;
+        gap: 25px;
+        align-items: flex-start;
+      }
+
+      .card {
+        width: min(100%, 520px);
+        height: auto;
+        min-height: 300px;
+      }
+
+      .front {
+        flex-direction: column;
+      }
+
+      .left {
+        width: 100%;
+        min-height: 120px;
+        padding: 18px;
+      }
+
+      .logo img {
+        width: 62px;
+        margin-bottom: 12px;
+      }
+
+      .right {
+        width: 100%;
+        padding: 28px 24px 32px;
+      }
+
+      .name {
+        font-size: clamp(21px, 6vw, 25px);
+      }
+
+      .position {
+        font-size: 11px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+      }
+
+      .line {
+        margin-bottom: 18px;
+      }
+
+      .info {
+        font-size: 13px;
+        line-height: 1.4;
+        word-break: break-word;
+      }
+
+      .back {
+        min-height: 300px;
+        padding: 30px 20px;
+      }
+
+      .back-logo img {
+        width: min(65%, 180px);
+      }
+
+      .company-name {
+        font-size: clamp(24px, 7vw, 30px);
+        margin-bottom: 20px;
+      }
+
+      .services {
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .services span {
+        font-size: 10px;
+        padding: 6px 10px;
+      }
+
+      .website {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        border-radius: 12px;
+      }
+
+      .left {
+        min-height: 110px;
+      }
+
+      .right {
+        padding: 24px 18px 28px;
+      }
+
+      .company-small {
+        font-size: 10px;
+      }
+
+      .info {
+        align-items: flex-start;
+      }
+
+      .circle1 {
+        width: 210px;
+        height: 210px;
+      }
+
+      .circle2 {
+        width: 250px;
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FRONT SIDE -->
+
+  <div class="card front">
+
+    <div class="left">
+
+      <div class="logo">
+        <img src="EverIoT Logo.jpeg" alt="Logo">
+      </div>
+
+      <div class="company-small">
+        EverIoT Systems Pvt Ltd
+        <br>
+        PV 0 0 3 2 1 7 5 8
+      </div>
+
+    </div>
+
+    <div class="right">
+
+      <div class="name">
+        Chrishan Wanasinghe
+      </div>
+
+      <div class="position">
+        Founder | Managing Director
+      </div>
+
+      <div class="line"></div>
+
+      <div class="info">
+        <span class="icon">☎</span>
+        (+94) 775 222 439
+      </div>
+
+      <div class="info">
+        <span class="icon">✉</span>
+        chrishan.everiot@gmail.com
+      </div>
+
+      <div class="info">
+        <span class="icon">✉</span>
+        sales.everiot@gmail.com
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- BACK SIDE -->
+
+  <div class="card back">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <div class="back-content">
+
+      <div class="back-logo">
+        <img src="EverIoT Logo.png" alt="Logo">
+      </div>
+
+      <div class="company-name">
+        EverIoT Systems
+      </div>
+
+      <div class="services">
+        <span>INDUSTRIAL IOT</span>
+        <span>ENERGY MANAGEMENT</span>
+        <span>EMBEDDED SYSTEMS</span>
+      </div>
+
+      <div class="website">
+        everiot.com.lk
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
